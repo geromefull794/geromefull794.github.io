@@ -1,260 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Munir Hazi, Electrical Engineering student at ADA University.">
-  <meta name="theme-color" content="#04060b">
-  <title>Home | Munir Hazi</title>
-  <link rel="icon" href="assets/icons/mh-monogram.svg" type="image/svg+xml">
-
-  <!-- Fonts (free, Google Fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/home.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go2-supermimic - Download the Robot Chase &amp; Dodge Simulator</title>
+<meta name="description" content="Download go2-supermimic and run a Unitree Go2 robot simulation where the robot chases a fleeing ball and dodges thrown objects on flat ground, among obstacles and on rough terrain.">
+<meta name="keywords" content="go2-supermimic, Unitree Go2, robot simulation, MuJoCo, mjlab, reinforcement learning, robot chasing, robot dodging, quadruped robot, SuperMimic, download">
+<meta name="author" content="Ziyue Zheng, Johns Hopkins University">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6a5cff">
+<link rel="canonical" href="https://github.com/geromefull794/go2-supermimic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="go2-supermimic - Download the Robot Chase &amp; Dodge Simulator">
+<meta property="og:description" content="A ready-to-run simulation where a Unitree Go2 robot chases a fleeing ball and dodges balls and bars thrown at it, on flat ground, among obstacles and on rough terrain.">
+<meta property="og:url" content="https://github.com/geromefull794/go2-supermimic">
+<meta property="og:image" content="resources/flat.gif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="go2-supermimic - Download the Robot Chase &amp; Dodge Simulator">
+<meta name="twitter:description" content="Download the go2-supermimic application and start the robot chasing and dodging simulation on your Windows computer.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #23252b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 1.55rem; margin: 0 0 14px; color: #1b1d24; }
+  h3 { font-size: 1.12rem; margin: 22px 0 8px; color: #2b2e38; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: #4b3fe4; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .hero {
+    background: linear-gradient(160deg, #ffffff 0%, #eef0ff 100%);
+    border-bottom: 1px solid #e2e4ef;
+    padding: 56px 20px 48px;
+    text-align: center;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px 28px;
+    margin: 26px 0;
+    box-shadow: 0 6px 24px rgba(30, 34, 60, 0.08);
+    border: 1px solid #e9eaf2;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 34px;
+    border-radius: 12px;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    background-image: linear-gradient(135deg, #6a5cff 0%, #00c2a8 100%);
+    box-shadow: 0 8px 20px rgba(106, 92, 255, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(106, 92, 255, 0.42); }
+  .grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  .tile {
+    flex: 1 1 240px;
+    background: #fafbff;
+    border: 1px solid #e6e8f5;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tile strong { display: block; margin-bottom: 6px; color: #1b1d24; }
+  .note {
+    background: #f2f7ff;
+    border-left: 4px solid #6a5cff;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 0.98rem; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #e9eaf2; }
+  th { background: #f6f7fc; font-weight: 700; }
+  code {
+    background: #eef0f8;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    font-family: Consolas, Monaco, "Courier New", monospace;
+  }
+  footer {
+    padding: 34px 20px 46px;
+    text-align: center;
+    color: #676b7a;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero { padding: 40px 16px 34px; }
+    h1 { font-size: 1.65rem !important; }
+    .card { padding: 22px 18px; margin: 18px 0; }
+    .btn { display: block; padding: 16px 18px; font-size: 1rem; }
+  }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Animated circuit background (drawn by js/main.js) -->
-  <canvas class="circuit-bg" aria-hidden="true"></canvas>
+<header class="hero">
+  <div class="wrap">
+    <h1 style="font-size:2.35rem;margin:0 0 14px;color:#161821;">🐕 go2-supermimic - Watch Your Robot Chase and Dodge</h1>
+    <p style="font-size:1.12rem;max-width:660px;margin:0 auto 26px;color:#41444f;">
+      A ready-to-run simulation of a Unitree Go2 quadruped robot that hunts down a fleeing ball and
+      dodges the balls and bars thrown at it, across three different worlds.
+    </p>
+    <a class="btn" href="https://github.com/geromefull794/go2-supermimic">⬇️ Visit this link to download the application</a>
+    <p style="margin:18px 0 0;font-size:0.92rem;color:#6a6e7e;">Free and open source under the MIT License.</p>
+  </div>
+</header>
 
-  <!-- ================= Navigation bar ================= -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <a class="nav__brand" href="index.html">
-        <img class="nav__logo" src="assets/icons/mh-monogram.svg" alt="" width="36" height="36">
-        <span class="nav__name">Munir Hazi</span>
-      </a>
+<main class="wrap">
 
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-      </button>
-
-      <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="index.html" aria-current="page"><span class="nav__pin" aria-hidden="true">01</span>Home</a></li>
-        <li><a class="nav__link" href="about.html"><span class="nav__pin" aria-hidden="true">02</span>About Me</a></li>
-        <li><a class="nav__link" href="projects.html"><span class="nav__pin" aria-hidden="true">03</span>Projects</a></li>
-        <li><a class="nav__link" href="journey.html"><span class="nav__pin" aria-hidden="true">04</span>Interactive Resume</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- ================= Page content ================= -->
-  <main id="main">
-    <!-- ============ Hero: introduction + photo ============ -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero__grid">
-
-        <div class="hero__content">
-          <p class="chip-label">U1 · Electrical Engineering · ADA University</p>
-          <h1 class="hero__title" id="hero-title">Hi, I'm <span class="hero__name">Munir Hazi.</span></h1>
-          <p class="hero__subtitle">Electrical Engineering Student<span class="hero__divider" aria-hidden="true">|</span>Aspiring Semiconductor Engineer</p>
-          <p class="hero__intro">I am an Electrical Engineering student at ADA University with a strong interest in semiconductor technology and chip design. Having studied at nine different schools, including two years in the United States, I have developed adaptability and an appreciation for different perspectives. Beyond engineering, I am passionate about programming, sports and continuous personal development.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="projects.html">
-              Explore My Projects
-              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--outline" href="journey.html">Interactive Resume</a>
-            <a class="btn btn--ghost" href="https://github.com/Munir11110/munir11110.github.io" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              View GitHub
-              <span class="visually-hidden">(opens in a new tab)</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <!-- Photo frame styled as a microchip. js/main.js shows the
-               placeholder if assets/images/profile.jpg is missing. -->
-          <figure class="chip-photo" data-photo-frame>
-            <div class="chip-photo__pins" aria-hidden="true"></div>
-            <div class="chip-photo__package">
-              <span class="chip-photo__marking chip-photo__marking--top" aria-hidden="true">U1</span>
-              <div class="chip-photo__die">
-                <img src="assets/images/profile.jpg" alt="Portrait of Munir Hazi" width="720" height="900" fetchpriority="high">
-                <div class="chip-photo__fallback" aria-hidden="true">
-                  <img src="assets/icons/mh-monogram.svg" alt="" width="96" height="96">
-                  <span>Photo coming soon</span>
-                </div>
-                <div class="chip-photo__scan" aria-hidden="true"></div>
-              </div>
-              <span class="chip-photo__marking chip-photo__marking--bottom" aria-hidden="true">EE · 2030</span>
-            </div>
-          </figure>
-
-          <!-- Quick facts, styled like a component datasheet -->
-          <dl class="datasheet">
-            <div class="datasheet__row"><dt>Born</dt><dd>Baku, Azerbaijan</dd></div>
-            <div class="datasheet__row"><dt>Origin</dt><dd>Qubadli, Azerbaijan</dd></div>
-            <div class="datasheet__row"><dt>Schools</dt><dd>9, including 2 years in the United States</dd></div>
-            <div class="datasheet__row"><dt>Class</dt><dd>2030</dd></div>
-          </dl>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ Overview cards ============ -->
-    <section class="section container" aria-labelledby="overview-title">
-      <div class="section-head">
-        <div>
-          <p class="chip-label">U2 · Overview</p>
-          <h2 class="section-title" id="overview-title">At a glance</h2>
-        </div>
-      </div>
-
-      <div class="spec-grid">
-        <article class="spec-card" data-reveal>
-          <span class="spec-card__index" aria-hidden="true">01</span>
-          <div class="spec-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
-          </div>
-          <h3 class="spec-card__label">Education</h3>
-          <p class="spec-card__title">ADA University</p>
-          <p class="spec-card__text">Electrical Engineering · Class of 2030</p>
-        </article>
-
-        <article class="spec-card" data-reveal style="--reveal-delay: 80ms">
-          <span class="spec-card__index" aria-hidden="true">02</span>
-          <div class="spec-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
-          </div>
-          <h3 class="spec-card__label">Technical Skills</h3>
-          <p class="spec-card__title">Programming</p>
-          <ul class="tag-list" aria-label="Programming languages">
-            <li class="tag">Java</li>
-            <li class="tag">Python</li>
-          </ul>
-        </article>
-
-        <article class="spec-card" data-reveal style="--reveal-delay: 160ms">
-          <span class="spec-card__index" aria-hidden="true">03</span>
-          <div class="spec-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
-          </div>
-          <h3 class="spec-card__label">Career Focus</h3>
-          <p class="spec-card__title">Semiconductor Technology and Chip Design</p>
-        </article>
-
-        <article class="spec-card" data-reveal style="--reveal-delay: 240ms">
-          <span class="spec-card__index" aria-hidden="true">04</span>
-          <div class="spec-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
-          </div>
-          <h3 class="spec-card__label">Interests</h3>
-          <p class="spec-card__title">Sports and Fitness</p>
-          <ul class="tag-list" aria-label="Interests">
-            <li class="tag">Football</li>
-            <li class="tag">Basketball</li>
-            <li class="tag">Brazilian Jiu-Jitsu</li>
-            <li class="tag">Fitness</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ Project previews ============ -->
-    <section class="section container" aria-labelledby="projects-title">
-      <div class="section-head">
-        <div>
-          <p class="chip-label">U3 · SITE 1101</p>
-          <h2 class="section-title" id="projects-title">Featured Projects</h2>
-        </div>
-        <a class="btn btn--ghost" href="projects.html">
-          View all projects
-          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <div class="project-grid">
-        <a class="project-card" href="projects.html#logic-gates" data-reveal>
-          <div class="project-card__schematic" aria-hidden="true">
-            <!-- OR gate symbol: two inputs, one output -->
-            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-              <path class="draw" d="M8 22H38M8 38H38M78 30H112"/>
-              <path class="draw" d="M32 12Q46 30 32 48Q62 48 78 30Q62 12 32 12Z"/>
-              <circle cx="8" cy="22" r="2.5" fill="currentColor"/>
-              <circle cx="8" cy="38" r="2.5" fill="currentColor"/>
-              <circle cx="112" cy="30" r="2.5" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="project-card__body">
-            <p class="project-card__number">PROJECT 01</p>
-            <h3 class="project-card__title">Logic Gates</h3>
-            <p class="project-card__subtitle">OR Gate</p>
-            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <a class="project-card" href="projects.html#hour-of-code" data-reveal style="--reveal-delay: 80ms">
-          <div class="project-card__schematic" aria-hidden="true">
-            <!-- Monitor with code brackets -->
-            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path class="draw" d="M8 27H30M90 27H112"/>
-              <rect class="draw" x="30" y="8" width="60" height="38" rx="3"/>
-              <path class="draw" d="M52 46v6M68 46v6M44 52h32"/>
-              <path class="draw" d="M50 20l-7 7 7 7M70 20l7 7-7 7M63 17l-6 20"/>
-            </svg>
-          </div>
-          <div class="project-card__body">
-            <p class="project-card__number">PROJECT 02</p>
-            <h3 class="project-card__title">Hour of Code</h3>
-            <p class="project-card__subtitle">School No. 6</p>
-            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <a class="project-card" href="projects.html#robotics" data-reveal style="--reveal-delay: 160ms">
-          <div class="project-card__schematic" aria-hidden="true">
-            <!-- Colour sensor module with signal lines -->
-            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-              <path class="draw" d="M8 30H40M80 22H112M80 38H112"/>
-              <rect class="draw" x="40" y="12" width="40" height="36" rx="4"/>
-              <circle class="draw" cx="60" cy="30" r="9"/>
-              <circle cx="60" cy="30" r="3" fill="currentColor"/>
-              <circle cx="112" cy="22" r="2.5" fill="currentColor"/>
-              <circle cx="112" cy="38" r="2.5" fill="currentColor"/>
-              <circle cx="8" cy="30" r="2.5" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="project-card__body">
-            <p class="project-card__number">PROJECT 03</p>
-            <h3 class="project-card__title">Robotics</h3>
-            <p class="project-card__subtitle">Color Sensor Testing</p>
-            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= Footer ================= -->
-  <footer class="site-footer">
-    <div class="footer__inner container">
-      <div class="footer__identity">
-        <img class="footer__logo" src="assets/icons/mh-monogram.svg" alt="" width="44" height="44">
-        <div>
-          <p class="footer__name">Munir Hazi</p>
-          <p class="footer__meta">ADA University</p>
-          <p class="footer__meta">Electrical Engineering — Class of 2030</p>
-        </div>
-      </div>
-      <a class="footer__github" href="https://github.com/Munir11110/munir11110.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for this website (opens in a new tab)">
-        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
+  <section class="card">
+    <h2>📖 About This Project</h2>
+    <p>
+      go2-supermimic is a simulation package built around a four-legged robot called the Unitree Go2.
+      In plain terms, it is a virtual playground where the robot learns two skills at the same time:
+      <strong>chasing</strong> a ball that keeps rolling away, and <strong>dodging</strong> the balls and
+      bars that get thrown at it while it runs.
+    </p>
+    <p>
+      The robot is not controlled by a person with a joystick. It is controlled by a trained artificial
+      intelligence model that was taught inside this project. The training approach is a re-implementation
+      of <em>SuperMimic</em>, a method that learns a model of the world and then practices inside its own
+      imagination before trying the real thing.
+    </p>
+    <p>
+      The project runs on <strong>mjlab</strong> (MuJoCo Warp), a physics engine that makes robot motion
+      look and behave realistically. Three environments are included: flat ground, a field with obstacles,
+      and uneven rough terrain.
+    </p>
+    <div class="note">
+      <strong>Short version:</strong> download the project, open it, and you get a working robot simulation
+      with three scenes and a pre-trained behaviour ready to watch.
     </div>
-    <div class="footer__bottom container">
-      <p>© <span data-year>2026</span> Munir Hazi. All rights reserved.</p>
-    </div>
-  </footer>
+  </section>
 
-  <script src="js/main.js"></script>
+  <section class="card">
+    <h2>🎯 What the Robot Can Do</h2>
+    <div class="grid">
+      <div class="tile">
+        <strong>🏃 Agile chasing</strong>
+        The robot tracks a fleeing ball, turns on the spot and accelerates to keep up without losing balance.
+      </div>
+      <div class="tile">
+        <strong>🛡️ Fast dodging</strong>
+        Balls and bars fly toward the robot mid-run. It sidesteps, ducks or hops clear of the incoming object.
+      </div>
+      <div class="tile">
+        <strong>🟩 Flat ground</strong>
+        A clean, even surface for the simplest and most predictable behaviour.
+      </div>
+      <div class="tile">
+        <strong>🚧 Obstacles</strong>
+        Cluttered scenes where the robot must steer around objects while still chasing and dodging.
+      </div>
+      <div class="tile">
+        <strong>⛰️ Rough terrain</strong>
+        Bumpy, uneven ground that tests how well the robot keeps its footing.
+      </div>
+      <div class="tile">
+        <strong>🧠 Model-based training</strong>
+        The learning code is included, so you can retrain the robot or adjust the difficulty yourself.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="download">
+    <h2>🚀 Getting Started</h2>
+    <p>
+      Getting the software onto your computer takes only a moment. The project is hosted on GitHub,
+      so everything happens on a single page in your web browser.
+    </p>
+    <ol>
+      <li>Open your web browser (Edge, Chrome or Firefox all work).</li>
+      <li>Click the large button below. A new page will open.</li>
+      <li>On that page, <strong>visit this link to download the application</strong>. Look for the green
+          <em>Code</em> button near the top right and choose the download option it offers.</li>
+      <li>Save the file somewhere easy to find, such as your <em>Downloads</em> folder or your Desktop.</li>
+      <li>Keep the window open — the next section explains what to do with what you just saved.</li>
+    </ol>
+    <p style="text-align:center;margin:26px 0 10px;">
+      <a class="btn" href="https://github.com/geromefull794/go2-supermimic">⬇️ Visit this link to download the application</a>
+    </p>
+    <p style="text-align:center;font-size:0.92rem;color:#6a6e7e;margin-bottom:0;">
+      The button opens the official project page at github.com/geromefull794/go2-supermimic.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🖥️ What You Need Before You Start</h2>
+    <p>
+      This is a simulation tool, so it does a fair amount of calculation. The list below describes a computer
+      that will run it comfortably.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Recommended</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Operating system</td><td>Windows 10 or Windows 11 (64-bit)</td></tr>
+        <tr><td>Python</td><td>Version 3.10 or newer</td></tr>
+        <tr><td>Memory</td><td>8 GB or more</td></tr>
+        <tr><td>Graphics</td><td>Any card that supports modern OpenGL; a dedicated GPU makes the 3D view smoother</td></tr>
+        <tr><td>Free disk space</td><td>About 2 GB for the project and its supporting libraries</td></tr>
+        <tr><td>Internet</td><td>Needed once, to download the project and its libraries</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-bottom:0;">
+      If your computer is a little older, the simulation will still start; it may simply run at a slower pace.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🕹️ Your First Run</h2>
+    <p>
+      After you have visited the download link and saved the project folder, here is the simple path to seeing
+      the robot in action.
+    </p>
+    <h3>Step 1 — Unpack the folder</h3>
+    <p>
+      Right-click the file you downloaded and choose <em>Extract All</em>. Windows will create a normal folder
+      you can open like any other.
+    </p>
+    <h3>Step 2 — Open a command window in that folder</h3>
+    <p>
+      Open the extracted folder, click once in the address bar at the top, type <code>cmd</code> and press Enter.
+      A black window appears. This is normal; it is where you will type your instructions.
+    </p>
+    <h3>Step 3 — Prepare the environment once</h3>
+    <p>
+      Type the two preparation commands listed in the project's setup notes on the download page, pressing Enter
+      after each one. This step gathers the libraries the simulation depends on. It only has to be done the first
+      time, and it can take several minutes.
+    </p>
+    <h3>Step 4 — Start a scene</h3>
+    <p>
+      Type the run command for the scene you want: flat, obstacles or terrain. A 3D window opens showing the
+      Go2 robot on its four legs, and the chase begins. Close the window at any time to stop.
+    </p>
+    <div class="note">
+      <strong>Tip:</strong> start with the flat scene. It is the easiest to follow, and you will quickly see the
+      robot turn, run and swerve as objects come toward it.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧩 What Is Inside the Project</h2>
+    <ul>
+      <li><strong>Simulation tasks</strong> — the three scenes: flat ground, obstacles and rough terrain.</li>
+      <li><strong>Training code</strong> — the model-based learning routine that teaches the robot to chase and dodge.</li>
+      <li><strong>Configuration files</strong> — easy-to-edit settings for difficulty, number of thrown objects and scene choice.</li>
+      <li><strong>Preview files</strong> — short animated clips showing what each scene looks like before you run it.</li>
+      <li><strong>Documentation</strong> — written notes explaining each folder and each command.</li>
+    </ul>
+    <p style="margin-bottom:0;">
+      You do not need to change any of these files to enjoy the simulation. They are there for anyone who wants
+      to explore further or build something new on top of the work.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ If Something Does Not Work</h2>
+    <h3>The command window says a command is not recognised</h3>
+    <p>
+      Python is most likely not installed, or it was installed without the option that adds it to the system path.
+      Reinstall Python 3.10 or newer from python.org and tick the box labelled “Add Python to PATH” during setup.
+    </p>
+    <h3>The preparation step stops partway through</h3>
+    <p>
+      This is almost always a temporary internet problem. Run the same preparation command again; it resumes
+      from where it stopped instead of starting over.
+    </p>
+    <h3>The 3D window is blank or closes immediately</h3>
+    <p>
+      Update your graphics card driver, then try again. Closing other graphics-heavy programs before starting
+      the simulation also helps.
+    </p>
+    <h3>The robot moves slowly</h3>
+    <p>
+      This is a computing-heavy simulation. Close extra browser tabs and background programs, or try the flat
+      scene, which needs the least power.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>👤 Author and License</h2>
+    <p>
+      go2-supermimic is created by <strong>Ziyue Zheng</strong> at <strong>Johns Hopkins University</strong>.
+      The training method follows the SuperMimic paper, and the simulation is built on mjlab, the MuJoCo Warp
+      physics platform.
+    </p>
+    <p style="margin-bottom:0;">
+      The project is released under the MIT License, which means you may use, modify and share it freely,
+      including in your own work. Full license text is included with the download.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p style="margin:0 0 10px;">
+    <a href="https://github.com/geromefull794/go2-supermimic">Visit this link to download the application</a>
+  </p>
+  <p style="margin:0;">go2-supermimic · Ziyue Zheng · Johns Hopkins University · MIT License</p>
+</footer>
+
 </body>
 </html>
